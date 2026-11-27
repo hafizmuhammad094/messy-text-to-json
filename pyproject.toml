@@ -1,21 +1,14 @@
+
 [project]
 name = "messy-text-to-json"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-authors = [
-    { name = "Hafiz Muhammad", email = "hafizmuhammad9494@gmail.com" }
-]
-requires-python = ">=3.15"
+description = "Extract customer inquiry information into JSON"
+requires-python = ">=3.11"
 dependencies = [
     "google-genai>=3.6.1",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
 ]
 
-[project.scripts]
-messy-text-to-json = "messy_text_to_json:main"
-
-[build-system]
-requires = ["uv_build>=0.13.8,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false

@@ -97,11 +97,15 @@ def main():
 
     args = parser.parse_args()
 
+    # Read text from command-line argument or standard input
     if args.text is not None:
         user_text = args.text
+    elif not sys.stdin.isatty():
+        user_text = sys.stdin.read()
     else:
         user_text = ""
 
+    # Handle empty input without calling Gemini
     if not user_text.strip():
         result = Extracted()
     else:
